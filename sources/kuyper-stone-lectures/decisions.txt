@@ -1,0 +1,852 @@
+# Visual decisions for flagged tokens. Format:
+#   id <TAB> final text            ('' = delete the token; _x_ = italic x)
+#   optional extra fields  +k:text  set the token k places after to text
+#   '=A' keep ABBYY reading, '=T' keep tesseract reading
+# A printer's error that is corrected is marked  !fix=<as printed>  (or
+# !fix+k=<as printed> when the corrected word is the one k places after);
+# these are listed on each booklet's Notes page.
+0	
+1	
+2	
+3	—
+4	=A
+5	bone,—_we_
+6	"Down
+7	an
+8	1)
+104	1)
+105	the	+1:more
+9	"Christian
+10	power.
+11	history.
+106	_life-system_
+107	_and world_
+12	_Stone_-Lectures
+13	1.
+14	2.
+15	4.
+16	and
+17	6.
+18	times
+19	of "Calvinists",
+20	"Calviniste"
+21	"Jews
+22	"esprit
+23	gaulois".
+24	"Calvinistic
+25	"Calvinistic
+26	Methodists".
+27	himself.
+28	also
+29	1)
+108	_jaren_
+109	
+110	_uit_
+111	_tachtigjarigen_
+112	„Zoo
+113	het
+114	vinisme	-1:Cal-
+30	States.
+31	1)
+32	God".
+115	Huët,
+116	p.
+117	„Was
+118	Staat"
+119	„De
+120	_Hist._
+121	_französischen_
+122	gehütet,
+123	über
+124	Momente
+125	berührenden
+126	würde,
+127	_Calvinismus:_
+128	Verhältnissen
+129	McCrie,
+33	suppose.
+130	"was
+131	Geneva.
+132	Europe.""
+133	p.
+134	257.
+135	Dr.
+136	_Evang._
+137	Aug.
+138	And.
+139	Hastie,
+140	1899.
+141	p.
+142	be taken:
+34	Fathers",
+35	limited
+36	revelations.
+37	Abyssinia.
+38	"ecclesia
+39	life,
+40	Lutheranism.
+41	thither,
+42	we,
+43	Modernism?
+44	
+45	ground?
+46	frontier.
+47	life-system
+48	1.
+49	_the_
+50	_world._
+51	permanence.
+52	life.—It
+53	_Islamism,_
+54	
+55	_between_
+56	predestination.
+57	God.
+58	God,
+59	Protestantism.
+60	reformatory principle,
+61	Wittenberg.
+62	_in_
+63	a
+64	hands,
+65	_Salvation_,
+66	them.
+67	conscious.
+68	of the
+69	life.
+70	men.
+71	godless,
+72	_houries,_
+73	likeness.
+74	The
+75	is:
+76	
+77	_world._
+78	general;
+79	_high_
+80	_low_
+81	"Have
+82	them".
+83	_puto,_
+84	generalising	-1:
+85	believers.
+86	kingdom
+87	_New_
+88	all.
+89	given
+90	patriarchs.
+91	
+92	master";
+93	development,
+94	itself.
+95	predecessors.
+96	heroes.
+97	
+98	Romanism;
+99	
+100	The
+101	_this_
+102	_with_
+103	God-given
+143	nobody will
+144	endeavours.
+145	period,
+146	life.
+147	soil.—Now,
+148	energy?
+149	_such._
+150	_abnormal_,
+151	To
+152	answers:
+153	
+154	1.
+155	_new_
+156	cosmos.
+157	adoration;—in
+158	religion;—it
+159	
+160	
+161	very
+162	these
+163	man.
+164	(_semen_
+165	_sensus_
+166	exclusively
+167	
+168	"_Holy,—Holy,—Holy_"!,
+169	done,"
+170	conception.
+171	"_ecclesia_
+172	"_nullis_
+173	inferior piety
+174	_limbus_
+175	Roman-Catholic
+176	half-way
+177	stands
+178	comprehensive,—_universal_
+179	word?
+180	
+181	_with_
+182	_mind_",
+183	same _partial_
+184	_character._
+185	_sollst_,
+186	_organ_
+187	men.
+188	deeds.
+189	intensity;—
+191	
+192	_λόγος_
+193	workmanship,
+194	Therefore
+195	all
+196	men,
+197	His
+198	corruption.
+199	_one-ness_
+200	our
+201	_viz._,
+202	_normal_,
+203	i.e.,
+204	_soteriological?_
+205	_normal_,
+190	_Court_ to
+206	and
+207	_Infinite._—Now,
+208	_i.e._,
+209	the
+210	"History
+211	_viz._,
+212	"fire
+213	"worm
+214	not"?
+215	the _necessitas_
+216	_i.e._,
+217	religion.
+218	path?
+219	
+220	Word.
+221	Holy
+222	power
+223	consciousness.	!fix=consiousness.
+224	God.—For
+225	As
+226	_self-consciousness_,
+227	not
+228	eudæmonistic
+229	soul;—all
+230	universal;—this
+231	_soteriological;_—this
+232	spiritual
+233	in
+234	thus:
+235	
+236	e.,
+237	man,
+238	creation,
+239	race,
+240	cosmos.
+241	_this_
+242	priest
+243	Mass.
+244	altar.
+245	_Ministers,_
+246	(_i.e._,
+247	heaven.
+248	to repentance
+249	of the
+250	_up_
+251	_believers_,
+252	Himself.
+253	purposes.
+254	members.
+255	Therefore
+256	i.e., by
+257	way
+258	of _confederation._
+259	_viz._,
+260	_believers_,
+258	of
+261	confession;
+262	connection.
+263	"con~
+264	generations.
+265	_nature_
+266	salvation.
+267	men.
+268	_inward,_
+269	truth.—The
+270	activity.
+271	honour.
+272	the Deacon
+273	man,
+274	religions.
+275	Puritans?"
+276	
+277	Heidelberg	!fix=Heidelburg
+278	charge:—"Does
+279	seizing it
+280	formulæ,
+281	Himself,
+282	_nomistic_
+283	originating	!fix=orginating
+284	below,
+285	says,
+286	for
+287	law-book,
+288	itself,—but
+289	"_Du
+290	Sollst_"
+291	
+292	
+293	"_Thou_	+1:_shalt_",
+294	proceeds
+295	
+296	
+297	_i.e._,
+298	_sensus_
+299	_playing_,
+300	_theatres_,
+301	_dancing;_—
+302	financially;
+303	"_Christian_"
+304	—
+305	purity.
+306	"_Figaro_",
+307	protest?
+308	advocated;
+309	self-control.
+310	1)
+311	_Cosmos_,
+312	1.
+313	The
+314	the
+315	2.
+463	1)
+316	"_ζῶον_
+317	_πολιτικόν._"
+318	us,—
+319	pulverized
+320	_one_
+321	_One_
+322	_World-empire_,
+323	itself,—
+324	state-order;
+325	broken?
+326	sound?
+327	
+328	_Authority_
+329	_Liberty_,
+330	_light-side_
+331	_light-side_
+332	indispensable.
+333	State.
+334	_human_
+335	fellow-man.
+336	"Contrat
+337	_governments_,
+338	
+339	"The
+340	God".
+341	may preserve
+342	_God._"
+343	itself.
+344	government.
+345	_monarchical_;
+346	_i.e._,
+347	_a_
+348	constitutions;—"Grateful
+349	magistrates."
+350	_Thummim_
+351	man;
+352	
+353	theses:—1.
+354	That of the
+355	_Popular-sovereignty_,
+356	identical,
+357	revolution?
+358	
+359	1)
+464	McLean,
+360	_independence_,
+361	1.
+362	Independence"—
+363	States:—"Grateful
+465	&
+466	549.
+467	p.
+364	ausgeübt
+365	haben."
+366	1)
+367	("Mere
+368	writings.")
+468	_Verfassung_
+469	_Democratie_
+470	_France_".
+369	the "glorious
+370	question:
+371	
+372	the a-prioristic
+373	a
+374	State-_consciousness_,
+375	State-will,
+376	State-_aim._
+377	individuals.
+378	conscience?
+379	heaven.
+380	sake.
+381	now come
+382	conglomerate,
+383	_liberties._
+384	government.
+385	
+471	1)
+472	Kuijper.
+473	_garantee_
+474	Kuijper,
+475	1880.
+386	glory;—we
+387	exist.
+388	_i.e._,
+389	therefore
+390	
+391	_justice_,
+392	_abroad_,
+393	harm.
+394	_social_ spheres,
+395	_mechanical_ unifying
+396	"constitutional
+397	_State-authority_,
+398	—"The
+399	‘Summa’
+400	Theologians".
+401	1)
+402	power;
+403	no
+404	organically;
+405	dominion;
+406	art-power;
+407	labour;
+408	different
+409	itself—1.
+410	sphere
+411	the
+412	life?
+413	boundary-lines
+414	_unilaterally_
+415	inferiores".
+416	_individual_
+417	Almighty.
+418	motto—"A
+419	"civil
+420	"of
+421	government
+422	_nefandum._
+423	itself.
+424	
+425	_i.e._,
+426	land-confession;
+427	
+428	declaration:
+429	
+430	1)
+431	discarded;
+432	
+433	_God_,
+434	2°.
+435	3°.
+436	remain—"God's
+437	_one_,
+438	government?
+439	one?
+440	others?
+441	earth?
+442	_but_
+443	_Church._
+444	"cuius
+445	according
+446	"Cuius
+447	I
+448	individuals.
+449	Weitbrecht:
+450	
+451	"Ist
+452	vermöge
+453	über
+454	way:
+455	
+476	_und_
+477	_Wohin._
+478	_Verfassungsystem_
+456	existence.
+457	fathers,
+458	_worship_;
+459	publication;—all
+460	thought,
+461	forced
+462	_own_	+1:_heart._	!fix+1=haert.
+479	_domain;_
+480	_unnatural_
+481	siege, . . .
+482	
+483	
+484	
+485	but . . .
+486	
+487	
+488	Then
+489	
+490	Boerhaves.
+491	most
+492	means.
+493	_law_,
+494	_Ignorabimus_
+495	_vidi_,
+496	_must_
+497	_i._
+498	loosely
+499	every
+500	conditions?
+501	almost
+502	"the
+503	_unity_,
+504	_unity_,
+505	Intimately connected
+506	destiny,
+507	together;
+508	"_common_
+509	_grace_".
+510	"What
+511	in
+512	_Maker of_
+513	_heaven_
+514	"Who
+515	"In
+516	This
+517	
+518	
+519	_and_
+520	_Nature._
+521	"_common_
+522	_grace_",
+523	heathen"?
+524	"splendid
+525	Adam's
+526	life.
+527	
+528	_lower_
+529	1°.
+530	2°.
+531	to
+532	his
+533	will
+534	taming
+535	and
+536	3°.
+537	_g._,
+538	"common
+539	alone,
+540	adores,
+541	studies.
+542	_respublica_
+543	_body_;
+544	_Renaissance_,
+545	to
+546	"struggle
+547	of _particular_
+548	must
+549	cause
+550	_a_
+551	Christianity,
+552	destined
+553	
+553	
+554	"certainty
+555	This
+556	Thus
+557	_viz._,
+558	Humboldt,
+559	Linguistics.
+560	proceed;
+561	_self-consciousness._
+562	
+563	
+564	mind.
+565	
+566	_Abnormalists_,
+567	_infinitum_,	!fix=infinitim,
+568	descending as
+569	ours;
+570	
+571	are
+572	_normal_
+573	
+574	mysticism.
+575	
+576	"We
+577	_human_
+578	
+579	
+580	_his_
+581	_him._
+582	seed",—_semen_
+583	"God-feeling",—_sensus_
+584	
+585	_receiveth_
+586	_normal;_
+587	_primum-verum_,
+588	cost.
+589	control	!fix=controll
+590	console	+1:
+591	of
+592	_two_
+593	_university-life_,
+594	_State_,
+595	_world-Church_,
+596	allurements.
+597	
+598	Gesang",
+599	appreciation
+600	is
+601	enjoyment?
+602	
+603	militate
+604	Art.
+605	_art;_
+606	_higher_
+607	pagoda.
+608	a
+609	worship
+610	clearly-~
+611	"old
+612	state-religion,
+613	which
+614	is
+615	same
+616	for
+617	Lord,
+618	to
+619	sensuality;
+620	hand,
+621	matured,
+622	_unheimish_,
+623	to
+624	spheres.
+625	a
+626	being,
+627	to
+628	is only
+630	_underestimation_
+631	
+632	art,
+633	her
+634	_viz._,
+635	exalted
+636	in
+637	"excellent
+638	declares
+639	in
+640	instinct
+641	his
+642	commentaries
+643	Exodus,
+644	that
+645	"all
+646	God
+647	and
+648	to
+649	your
+650	considering
+651	_undone_,
+652	background.
+653	Cain's,
+654	Abel's
+655	
+656	Power",
+657	coöperation,
+658	Renaissance?
+659	
+660	if
+661	_Cinquecento_,
+662	symbolical
+663	life-giving
+664	_ecclesiae_,
+665	_i._
+666	_e._,
+667	the
+668	_galantuomo_,
+669	grace",
+670	_Christian_
+671	than
+672	among
+673	_natural_
+674	_and_
+675	applies
+676	of
+677	the
+678	self-consciousness
+679	
+680	Therefore,
+681	being
+682	to
+683	_they_
+684	_viz._,	!fix=vis.,
+685	Carrière,
+686	from
+687	"Man
+688	
+689	says:
+690	
+691	heart
+692	the
+693	common	!fix=commun
+694	life,
+695	_i.e._
+696	liberty
+697	church-hymns.
+698	
+699	LECTURE.
+700	country was,
+701	_world-view_,
+702	times.
+703	_new_
+704	_future._
+705	colours.
+706	the
+707	future.
+708	
+709	universal
+710	"_Uebermensch_"
+711	"_Decadenz_
+712	_Völker_"
+713	"rotten
+714	destruction.
+715	grave?
+716	fancies?
+717	life
+718	truth.	!fix=truth,
+719	"Fit
+720	This,
+721	
+722	executed
+723	a
+724	of
+725	God,
+727	ruin?
+728	
+729	œconomic
+730	1).
+726	the
+731	"emancipation
+733	has
+734	recognition
+735	
+736	"_Ecrasez_
+737	_l'infâme_"
+739	animal.
+740	_infinitum._
+741	Thus
+742	suicide?
+743	and
+732	rank	+1:in a
+744	
+745	
+746	in
+747	body.
+748	Rome?
+749	Pantheism.
+750	
+751	
+752	a
+753	North?
+754	
+755	territory,
+756	discount.	!fix=discount,
+757	_testimonium_
+758	the
+759	fact,
+760	even
+761	more
+762	
+763	
+764	i.
+765	e.
+766	Protestantism;
+767	of
+768	these
+769	_practical_,
+770	Scriptures;
+771	
+772	limited;
+773	
+774	preach?
+775	
+776	truer,
+777	deeper,
+778	_principle_,
+779	"_imperial_
+780	God
+781	. . . .
+782	Christ? . . . .
+783	No;
+784	_the_
+785	church-organisation?
+786	
+787	
+788	
+789	religious,
+790	
+791	
+792	
+793	I
+794	are
+795	with
+796	ever
+797	end;
+798	to-day;
+799	sciences,
+800	Calvinism;
+801	alike?
+802	another?
+803	
+804	without
+805	differentiation,
+806	
+807	short
+808	problem:
+809	
+810	differences?
+811	consciousness?
+812	This
+813	elements.
+814	_speranza_,
+815	_che'ntrate_
+816	_such_
+817	solution?
+818	
+819	fundamental
+820	
+821	existence
+822	things
+823	to
+824	personality;
+825	all-embracing predestination,
+826	both in
+827	and in	+1:_providence_;
+828	
+829	future;
+830	
+831	"yellow
+832	find
+833	of the
+834	weakened,
+835	
+836	assassination?
+837	
+838	"Great
+839	men:
+840	
+841	descent
+842	life.
+629	life,
+738	_life_,

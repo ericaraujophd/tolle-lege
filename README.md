@@ -19,6 +19,16 @@ This README is for building the files yourself or adding a new title.
 | 02 | *On Diversion*, from the *Pensées* | Blaise Pascal | available |
 | 03 | *Our Restless Heart*: *Confessions*, Book One | Augustine of Hippo | available |
 | 04 | *Take Up and Read*: *Confessions*, Book Eight | Augustine of Hippo | available |
+| 05 | *Calvinism a Life-System*: Stone Lectures I | Abraham Kuyper | available |
+| 06 | *Calvinism and Religion*: Stone Lectures II | Abraham Kuyper | available |
+| 07 | *Calvinism and Politics*: Stone Lectures III | Abraham Kuyper | available |
+| 08 | *Calvinism and Science*: Stone Lectures IV | Abraham Kuyper | available |
+| 09 | *Calvinism and Art*: Stone Lectures V | Abraham Kuyper | available |
+| 10 | *Calvinism and the Future*: Stone Lectures VI | Abraham Kuyper | available |
+
+Nos. 05-10 are Kuyper's 1898 Stone Lectures, one per booklet, in the 1899 English text.
+That text was transcribed for this project from scans and checked word by word; how, and
+how to rerun it, is in [`sources/kuyper-stone-lectures/README.md`](sources/kuyper-stone-lectures/README.md).
 
 Always in the most recent translation that is in the public domain.
 
@@ -178,6 +188,7 @@ small ticks, overlap the ends at the back, seal.
 |---|---|
 | Fall 2026 Collection | Notebooks 01 First Snow, 02 Apple Tree, 03 Dragon and Lion |
 | Augustine’s Confessions | Books No. 03 (Book One) and No. 04 (Book Eight) |
+| Kuyper’s Stone Lectures | Books Nos. 05-10, the six lectures |
 
 ## License
 

@@ -1,0 +1,4 @@
+download
+*.pkl
+sheets/
+__pycache__/

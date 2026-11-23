@@ -1,0 +1,14 @@
+# =========================================================================
+# collection.toml  --  a gift set of Tolle Lege books, held by a band
+# =========================================================================
+# Read by band.typ (through tools/templates/collection-band.typ) and by
+# build.py, which writes docs/collections/<slug>/<slug>-band.pdf.
+
+slug = "stone-lectures"
+name = "Kuyper’s Stone Lectures"
+label = "Books"
+side_in = 0.9            # six books of 60-72 pages, about 23 mm together
+# The books in the set, in order (folder names in titles/).
+titles = ["05-kuyper-calvinism-a-life-system", "06-kuyper-calvinism-and-religion",
+          "07-kuyper-calvinism-and-politics", "08-kuyper-calvinism-and-science",
+          "09-kuyper-calvinism-and-art", "10-kuyper-calvinism-and-the-future"]
