@@ -113,22 +113,24 @@ printer:
 
 ## Printing marks
 
-Only on the front of each sheet, all in the waste that gets cut off:
+All in the waste that gets cut off:
 
-- **Dashed line** across the middle, "cut" at each end: cut here first.
-- **Corner crosses** (light grey) at every page corner: the trim lines. Each line
-  runs past the corner and 0.35 in along the page edge, so trimming one edge
-  never removes the mark for another: trim the four edges in any order. Cut *on*
-  the line.
-- **Fold marks**: short stems at the top and bottom centre.
+- **Dashed line** across the middle, "cut" at each end (front only): the only
+  cut made on flat sheets.
+- **Fold marks** (both sides): stems at the head and foot centre, labelled
+  "fold". You fold looking at the back, so they are there too. On interior
+  sheets the front stem also runs 0.2 in into the page, where the spine hides
+  it, so it survives even if the head and foot were trimmed early.
+- **Corner crosses** (light grey, front only): the finished size, as a check.
 - **Sheet label** in the left margin ("No. 01 interior sheet 3 of 6, front") and
-  the cutting order in the right margin.
+  the order of work in the right margin: cut the middle, fold and sew, then
+  trim the sewn book with the trim jig.
 
 ## Making the booklet
 
 The illustrated version is on the website. In short:
 
-1. **Cut** every sheet on the dashed line. Top halves and bottom halves go in two
+1. **Cut** every sheet on the dashed line, and nothing else. Top halves and bottom halves go in two
    piles; each pile is one book.
 2. **Check the order** with the sheet labels: sheet 1 outside.
 3. **Fold** each half sheet through the fold marks, "front" outside.
@@ -137,7 +139,8 @@ The illustrated version is on the website. In short:
 5. **Sew** down the fold, cover side up: denim needle 100/16, top-stitch thread,
    longest straight stitch, no backstitch; tie the tails inside at the centre
    spread. (Or a three-hole pamphlet stitch by hand, or two staples.)
-6. **Trim** on the corner crosses, any order.
+6. **Trim** the sewn book with the trim jig (`docs/tools/trim-jig.pdf`):
+   fore-edge, head, foot, each for the whole batch before moving the fence.
 7. **Round** the two fore-edge corners with a 1/4 in (R6) corner rounder.
 
 Per 25 copies: 13 print runs.

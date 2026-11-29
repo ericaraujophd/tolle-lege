@@ -93,7 +93,10 @@ All marks sit in waste that is cut off, so none shows in the finished book.
 On the FRONT side of each sheet only (the back would be shifted by the
 printer correction and disagree):
 * CUT: a dashed line across the whole sheet at 5.5 in, labelled "cut".
-* FOLD: a short solid tick on the centre line next to the cut, labelled "fold".
+* FOLD: a stem on the centre line at the head and foot of every copy, on
+  BOTH sides (you fold looking at the back), labelled "fold". On interior
+  sheets the front stem also runs 0.2 in into the page, hidden in the spine,
+  so it survives an early head/foot trim.
 * TRIM: thin unlabelled ticks at the finished page edges (fore-edges, head,
   foot), to check the cutter's back gauge setting on the first booklet.
 On both sides:
@@ -237,16 +240,32 @@ def check_order(sheets, n_pages):
 
 
 # ---------------------------------------------------------------- the marks
-def marks_overlay(label, with_marks=True):
+def marks_overlay(label, with_marks=True, side="front", fold_into_page=False):
     """Draw the cut line, fold ticks, trim ticks and sheet label on a blank
     letter page. Returned as a pypdf page that we merge UNDER the booklet
     pages.
 
-    with_marks: True on the FRONT side only. The back side gets just its
-    label. Why: the back side is shifted by PRINTER_OFFSET_MM (and by any
-    printer drift), so a second set of marks there would sit 1 to 2 mm away
-    from the front's and you would not know which to trust. One set, on the
-    side you look at while cutting and folding, is unambiguous.
+    with_marks: True on the FRONT side. The cut line and the corner crosses
+    are printed on the front only: the back side is shifted by
+    PRINTER_OFFSET_MM (and by any printer drift), so a second set there
+    would sit 1 to 2 mm from the front's and you would not know which to
+    trust.
+
+    side: "front" or "back". THE FOLD MARKS ARE PRINTED ON BOTH SIDES
+    (Eric, 2026-11-28). The front of every sheet becomes the OUTSIDE of the
+    fold (it carries page 1 and the last page), but the sheet is folded
+    looking at the INSIDE, the back. With fold marks on the front only, they
+    were face down while folding. The back's fold marks are drawn on this
+    same overlay, which impose() shifts by the back correction, so they line
+    up with the back pages (and, through the correction, with the front).
+
+    fold_into_page: also run the FRONT fold mark 0.2 in INTO the page along
+    the fold line, at head and foot. Why: if the head and foot are trimmed
+    before folding, the marks in the waste are cut away (this happened with
+    No. 03). On the front, the outside of the fold, that spot is the spine:
+    it is covered by the next sheet out and, on the outermost sheet, by the
+    cover, so it never shows. Used for INTERIOR sheets only: on a cover the
+    outside of the fold is the visible spine of the book.
 
     THE THREE KINDS OF MARK, each with its own look so they cannot be mixed up
     (this replaces an earlier design whose cut ticks sat only at the far left
@@ -262,9 +281,14 @@ def marks_overlay(label, with_marks=True):
       FOLD  a short stem on the fold line, in the head and foot waste of
             every copy.
 
-    CUTTING ORDER (also printed in the right margin): the middle cut first,
-    then the four trims in ANY order, cutting on the grey corner crosses
-    (see the TRIM CROSSES block below for why this works).
+    ORDER OF WORK (Eric, 2026-11-28; also printed in the right margin):
+      1. cut the sheet in half on the dashed middle line,
+      2. fold and sew,
+      3. trim the sewn book with the trim jig (tools/trim-jig.typ):
+         fore-edge, head, foot.
+    Trimming after sewing gives every book the same size and hides uneven
+    folds. The corner crosses stay as a check of the finished size; they are
+    no longer the cutting guide for flat sheets.
 
     All marks sit in waste that is cut off, so none shows in the finished
     book. Nothing is drawn within 0.2 in of the paper edge, because most
@@ -343,26 +367,38 @@ def marks_overlay(label, with_marks=True):
                     c.line(xl, y + ydir * out_y, xl, y - ydir * arm_in)
         c.setStrokeColor(MARK_GREY)
 
-        # ---- FOLD: a short stem on the fold line, in the head and foot waste
-        # of every copy, starting at the head/foot line and pointing away from
-        # the page. Crease so the fold runs through these stems.
-        c.setLineWidth(0.4)
-        for base_y in COPY_Y.values():
-            for y0, d in ((base_y + PAGE_H, +1), (base_y, -1)):
-                room = (SHEET_H - SAFE_EDGE - y0) if d > 0 else (y0 - SAFE_EDGE)
-                c.line(FOLD_X, y0 + d * (half + 0.01 * IN), FOLD_X, y0 + d * min(0.15 * IN, room))
 
-        # ---- CUTTING ORDER reminder: tiny rotated text in the RIGHT side
-        # margin of each copy. With the corner crosses, any order works;
-        # only the middle cut has to come first.
+        # ---- ORDER OF WORK reminder: tiny rotated text in the RIGHT side
+        # margin of each copy (see the docstring).
         c.setFont("Helvetica", 5)
         for base_y in COPY_Y.values():
             c.saveState()
             c.translate(SHEET_W - 0.3 * IN, base_y + 0.6 * IN)
             c.rotate(90)
-            c.drawString(0, 0, "cut the middle first, then cut ON the grey crosses, in any order")
+            c.drawString(0, 0, "1 cut the middle   2 fold and sew   3 trim the sewn book with the trim jig")
             c.restoreState()
         c.setLineWidth(0.4)
+
+    # ---- FOLD: on BOTH sides (see the docstring). A stem on the fold line
+    # in the head and foot waste of every copy, pointing away from the page;
+    # on an interior front it also runs 0.2 in into the page (fold_into_page).
+    # Crease so the fold runs through these stems. Drawn darker and a little
+    # longer than before (2026-11-28) so they are easy to find while folding.
+    if TRIM_MARKS and (with_marks or side == "back"):
+        c.setStrokeColor(MARK_GREY)
+        c.setLineWidth(0.5)
+        into = 0.2 * IN if (fold_into_page and side == "front") else 0
+        for base_y in COPY_Y.values():
+            for y0, d in ((base_y + PAGE_H, +1), (base_y, -1)):   # head, foot
+                room = (SHEET_H - SAFE_EDGE - y0) if d > 0 else (y0 - SAFE_EDGE)
+                # from `into` inside the page out to 0.2 in into the waste
+                c.line(FOLD_X, y0 - d * into, FOLD_X, y0 + d * min(0.2 * IN, room))
+        c.setFont("Helvetica", 4.5)
+        # the word "fold" beside the stem at the head of each copy
+        for base_y in COPY_Y.values():
+            y0 = base_y + PAGE_H
+            c.drawString(FOLD_X + 2, y0 + min(0.12 * IN, SHEET_H - SAFE_EDGE - y0 - 4), "fold")
+    c.setLineWidth(0.4)
 
     # 2c. Registration mark: a small crosshair with 1 mm ticks at the very
     #     centre of the sheet (where the fold line meets the cut line). That
@@ -407,7 +443,10 @@ def place(sheet_page, src_page, left_edge_x, bottom_y):
         src_page, Transformation().translate(left_edge_x, bottom_y))
 
 
-def impose(src_path, out_path, label_prefix, offset_mm=PRINTER_OFFSET_MM):
+def impose(src_path, out_path, label_prefix, offset_mm=PRINTER_OFFSET_MM, interior=False):
+    """interior=True for the text sheets: their front fold mark may run into
+    the page (hidden in the spine). Covers pass False: the outside of a
+    cover's fold is the book's visible spine."""
     src = PdfReader(src_path)
     pages = src.pages
     n = len(pages)
@@ -433,9 +472,10 @@ def impose(src_path, out_path, label_prefix, offset_mm=PRINTER_OFFSET_MM):
         ):
             label = f"{label_prefix}  sheet {k + 1} of {len(sheets)}, {side_name}"
             sheet = PageObject.create_blank_page(width=SHEET_W, height=SHEET_H)
-            # Marks on the front only; the back gets just its sheet label.
+            # Cut line and crosses on the front only; fold marks on both.
             sheet.merge_transformed_page(
-                marks_overlay(label, with_marks=(side_name == "front")),
+                marks_overlay(label, with_marks=(side_name == "front"), side=side_name,
+                              fold_into_page=interior),
                 Transformation().translate(sx, sy))
             for y in COPY_Y.values():
                 # Left page ends at the fold; right page starts at the fold.

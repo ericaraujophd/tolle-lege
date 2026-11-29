@@ -162,7 +162,7 @@ def build_title(meta, out_dir: Path, offset_mm, extract: bool, thumbnail: bool):
     compile_typst(folder / "cover.typ", cover_pages, pages=total)
 
     # 4. Imposition: the files to print.
-    impose.impose(str(reading), str(interior), f"{meta['number']} interior", offset_mm)
+    impose.impose(str(reading), str(interior), f"{meta['number']} interior", offset_mm, interior=True)
     impose.impose(str(cover_pages), str(cover), f"{meta['number']} cover", offset_mm)
     cover_pages.unlink()
 
