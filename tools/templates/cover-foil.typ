@@ -29,13 +29,16 @@
   // ------------------------------------------------------------ 1. FRONT
   if typewriter {
     // Typed look: one weight (bold, for the foil), no italics; sizes chosen
-    // so "Our Restless Heart" fits one line of the 2.9 in measure.
+    // large, so the foil takes well.
+    // Sizes raised for foil (2026-12-17): the title runs to two lines
+    // ("Our Restless / Heart"), everything else is 14 pt.
     let block-content = [
-      #text(size: 17pt, weight: "bold")[#meta.title]
-      #v(0.08in)
-      #text(size: 10.5pt, weight: "bold")[#meta.subtitle]
-      #v(0.3in)
-      #text(size: 10.5pt, weight: "bold")[#meta.author]
+      #set par(leading: 0.45em)
+      #text(size: 26pt, weight: "bold")[#meta.title]
+      #v(0.14in)
+      #text(size: 14pt, weight: "bold")[#meta.subtitle]
+      #v(0.32in)
+      #text(size: 14pt, weight: "bold")[#meta.author]
     ]
     if layout == "left" {
       v(0.35in)
@@ -65,5 +68,5 @@
   // ------------------------------------------------------------ 4. BACK
   pagebreak()
   v(1fr)
-  align(if typewriter and layout == "left" { left } else { center }, text(size: 10.5pt, weight: "bold")[#meta.number])
+  align(if typewriter and layout == "left" { left } else { center }, text(size: 14pt, weight: "bold")[#meta.number])
 }
