@@ -17,7 +17,11 @@
 //   page 4  back     the number at the foot
 // =========================================================================
 
-#let cover-foil(meta, art: none, typewriter: false, layout: "center") = {
+#let cover-foil(meta, art: none, typewriter: false, layout: "center", main: none, sub: none) = {
+  // main / sub: override the title and subtitle on the front (e.g. the
+  // work's name as the main title: "Confessions" / "Book One").
+  let title = if main != none { main } else { meta.title }
+  let subtitle = if sub != none { sub } else { meta.subtitle }
   // typewriter: set everything in TeX Gyre Cursor (a free Courier, OFL-like
   // GUST licence; build with font_paths pointing at it), bold, for the look
   // of a typed title. layout: "center", or "left" (a typed block at the
@@ -34,9 +38,9 @@
     // ("Our Restless / Heart"), everything else is 14 pt.
     let block-content = [
       #set par(leading: 0.45em)
-      #text(size: 26pt, weight: "bold")[#meta.title]
+      #text(size: 26pt, weight: "bold")[#title]
       #v(0.14in)
-      #text(size: 14pt, weight: "bold")[#meta.subtitle]
+      #text(size: 14pt, weight: "bold")[#subtitle]
       #v(0.32in)
       #text(size: 14pt, weight: "bold")[#meta.author]
     ]
