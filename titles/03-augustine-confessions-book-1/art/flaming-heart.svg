@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 220 250">
+  <!-- Augustine's emblem, the flaming heart, drawn for toner foil:
+       a heart OUTLINE (thick stroke, no big solid area, which foils
+       unevenly on textured paper) with one flame rising from its cleft,
+       flanked by two smaller tongues. -->
+  <g fill="#000">
+    <!-- central flame: a tall teardrop with an S-curved tip -->
+    <path d="M100 8
+             C 112 30, 128 48, 124 72
+             C 121 90, 110 100, 100 104
+             C 90 100, 79 90, 76 72
+             C 73 52, 90 44, 96 26
+             C 98 34, 96 42, 100 48
+             C 104 36, 104 22, 100 8 Z"/>
+    <!-- left tongue -->
+    <path d="M70 44 C 62 58, 64 76, 82 92 C 74 78, 74 62, 70 44 Z"/>
+    <!-- right tongue -->
+    <path d="M130 44 C 138 58, 136 76, 118 92 C 126 78, 126 62, 130 44 Z"/>
+  </g>
+  <!-- inner light of the central flame (paper colour shows through) -->
+  <path d="M100 62 C 94 72, 92 82, 100 94 C 108 82, 106 72, 100 62 Z" fill="#fff"/>
+  <!-- heart outline -->
+  <path d="M100 236 C 72 208, 28 178, 28 136 C 28 112, 45 96, 66 96 C 82 96, 94 106, 100 118 C 106 106, 118 96, 134 96 C 155 96, 172 112, 172 136 C 172 178, 128 208, 100 236 Z"
+        fill="none" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+  <!-- the arrow that pierces it ("You had pierced our heart with your
+       love", Confessions IX.2.3): shaft from lower left to upper right -->
+  <g transform="rotate(-35 100 160)">
+    <line x1="22" y1="160" x2="168" y2="160" stroke="#000" stroke-width="6" stroke-linecap="butt"/>
+    <path d="M190 160 L 164 148 L 170 160 L 164 172 Z" fill="#000"/>
+    <path d="M22 160 L 8 148 M 22 160 L 8 172 M 34 160 L 20 148 M 34 160 L 20 172" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
