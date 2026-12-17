@@ -17,22 +17,47 @@
 //   page 4  back     the number at the foot
 // =========================================================================
 
-#let cover-foil(meta, art: none) = {
+#let cover-foil(meta, art: none, typewriter: false, layout: "center") = {
+  // typewriter: set everything in TeX Gyre Cursor (a free Courier, OFL-like
+  // GUST licence; build with font_paths pointing at it), bold, for the look
+  // of a typed title. layout: "center", or "left" (a typed block at the
+  // upper left, like a manuscript's title page).
   set page(width: 3.5in, height: 5in, margin: (x: 0.3in, y: 0.45in))
-  set text(font: "Libertinus Serif", fill: black)
+  set text(font: if typewriter { "TeX Gyre Cursor" } else { "Libertinus Serif" }, fill: black)
   set par(justify: false)
 
   // ------------------------------------------------------------ 1. FRONT
-  v(1fr)
-  align(center)[
-    #if art != none { image(art, format: "svg", height: 1.45in) ; v(0.22in) }
-    #text(size: 24pt, style: "italic", weight: "bold")[#meta.title]
-    #v(0.1in)
-    #text(size: 12pt, style: "italic", weight: "semibold")[#meta.subtitle]
-    #v(0.32in)
-    #text(size: 11pt, tracking: 0.14em, weight: "bold")[#upper(meta.author)]
-  ]
-  v(1.2fr)
+  if typewriter {
+    // Typed look: one weight (bold, for the foil), no italics; sizes chosen
+    // so "Our Restless Heart" fits one line of the 2.9 in measure.
+    let block-content = [
+      #text(size: 17pt, weight: "bold")[#meta.title]
+      #v(0.08in)
+      #text(size: 10.5pt, weight: "bold")[#meta.subtitle]
+      #v(0.3in)
+      #text(size: 10.5pt, weight: "bold")[#meta.author]
+    ]
+    if layout == "left" {
+      v(0.35in)
+      align(left, block-content)
+      v(1fr)
+    } else {
+      v(1fr)
+      align(center, block-content)
+      v(1.3fr)
+    }
+  } else {
+    v(1fr)
+    align(center)[
+      #if art != none { image(art, format: "svg", height: 1.45in) ; v(0.22in) }
+      #text(size: 24pt, style: "italic", weight: "bold")[#meta.title]
+      #v(0.1in)
+      #text(size: 12pt, style: "italic", weight: "semibold")[#meta.subtitle]
+      #v(0.32in)
+      #text(size: 11pt, tracking: 0.14em, weight: "bold")[#upper(meta.author)]
+    ]
+    v(1.2fr)
+  }
 
   // --------------------------------------------- 2-3. INSIDE, not printed
   pagebreak(); pagebreak()
@@ -40,5 +65,5 @@
   // ------------------------------------------------------------ 4. BACK
   pagebreak()
   v(1fr)
-  align(center, text(size: 11pt, tracking: 0.14em, weight: "bold")[#upper(meta.number)])
+  align(if typewriter and layout == "left" { left } else { center }, text(size: 10.5pt, weight: "bold")[#meta.number])
 }
