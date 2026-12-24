@@ -99,6 +99,8 @@ printer correction and disagree):
   so it survives an early head/foot trim.
 * TRIM: thin unlabelled ticks at the finished page edges (fore-edges, head,
   foot), to check the cutter's back gauge setting on the first booklet.
+  Also on the CENTRE SPREAD (back of the innermost interior sheet), the only
+  place still visible once the book is sewn inside a plain cover.
 On both sides:
 * A small, grey label naming the sheet ("sheet 3 of 6, front"). Keep the
   stack in order using these labels.
@@ -240,7 +242,8 @@ def check_order(sheets, n_pages):
 
 
 # ---------------------------------------------------------------- the marks
-def marks_overlay(label, with_marks=True, side="front", fold_into_page=False):
+def marks_overlay(label, with_marks=True, side="front", fold_into_page=False,
+                  centre_crosses=False):
     """Draw the cut line, fold ticks, trim ticks and sheet label on a blank
     letter page. Returned as a pypdf page that we merge UNDER the booklet
     pages.
@@ -266,6 +269,19 @@ def marks_overlay(label, with_marks=True, side="front", fold_into_page=False):
     it is covered by the next sheet out and, on the outermost sheet, by the
     cover, so it never shows. Used for INTERIOR sheets only: on a cover the
     outside of the fold is the visible spine of the book.
+
+    centre_crosses: ALSO draw the corner crosses on this side, even though
+    it is a back. Used for the BACK of the INNERMOST sheet only, which is the
+    centre spread of the book (Eric, 2026-12-23). Why: you sew facing the
+    middle of the book, and the cover over the outside is plain, so once the
+    book is sewn the front-side crosses are all hidden inside it. The centre
+    spread is the one place you can still see. With crosses there you can
+    push an awl through each fore-edge corner from the middle; the pin holes
+    come out on the cover, in the waste, exactly at the trim corners, and you
+    cut through the holes. These crosses are shifted by the back correction
+    like everything on the back, so on an uncorrected printer they may sit
+    1-2 mm off the front's crosses; on the centre spread that does not
+    matter, because no front-side cross is visible to disagree with them.
 
     THE THREE KINDS OF MARK, each with its own look so they cannot be mixed up
     (this replaces an earlier design whose cut ticks sat only at the far left
@@ -314,6 +330,9 @@ def marks_overlay(label, with_marks=True, side="front", fold_into_page=False):
         c.drawString(0.22 * IN, CUT_Y + 2, "cut")
         c.drawRightString(SHEET_W - 0.22 * IN, CUT_Y + 2, "cut")
 
+    # The crosses are drawn on the front (with_marks) and, for the innermost
+    # sheet, on the centre spread too (centre_crosses; see the docstring).
+    if TRIM_MARKS and (with_marks or centre_crosses):
         # ---- TRIM CROSSES: a cross at every page corner.
         #
         # History. 2026-10-14: short ticks, then triangles and "T" marks at
@@ -367,7 +386,7 @@ def marks_overlay(label, with_marks=True, side="front", fold_into_page=False):
                     c.line(xl, y + ydir * out_y, xl, y - ydir * arm_in)
         c.setStrokeColor(MARK_GREY)
 
-
+    if with_marks and TRIM_MARKS:
         # ---- ORDER OF WORK reminder: tiny rotated text in the RIGHT side
         # margin of each copy (see the docstring).
         c.setFont("Helvetica", 5)
@@ -475,7 +494,11 @@ def impose(src_path, out_path, label_prefix, offset_mm=PRINTER_OFFSET_MM, interi
             # Cut line and crosses on the front only; fold marks on both.
             sheet.merge_transformed_page(
                 marks_overlay(label, with_marks=(side_name == "front"), side=side_name,
-                              fold_into_page=interior),
+                              fold_into_page=interior,
+                              # back of the innermost sheet = centre spread:
+                              # crosses there too (interiors only).
+                              centre_crosses=(interior and side_name == "back"
+                                              and k == len(sheets) - 1)),
                 Transformation().translate(sx, sy))
             for y in COPY_Y.values():
                 # Left page ends at the fold; right page starts at the fold.
