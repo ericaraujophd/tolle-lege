@@ -99,8 +99,10 @@ printer correction and disagree):
   so it survives an early head/foot trim.
 * TRIM: thin unlabelled ticks at the finished page edges (fore-edges, head,
   foot), to check the cutter's back gauge setting on the first booklet.
-  Also on the CENTRE SPREAD (back of the innermost interior sheet), the only
-  place still visible once the book is sewn inside a plain cover.
+  On INTERIORS only two surfaces carry them (2026-12-25): the front of the
+  OUTERMOST sheet and the CENTRE SPREAD (back of the innermost sheet). On
+  the other sheets a slightly misaligned stack left slivers of crosses on
+  the finished pages.
 On both sides:
 * A small, grey label naming the sheet ("sheet 3 of 6, front"). Keep the
   stack in order using these labels.
@@ -243,7 +245,7 @@ def check_order(sheets, n_pages):
 
 # ---------------------------------------------------------------- the marks
 def marks_overlay(label, with_marks=True, side="front", fold_into_page=False,
-                  centre_crosses=False):
+                  centre_crosses=False, front_crosses=True):
     """Draw the cut line, fold ticks, trim ticks and sheet label on a blank
     letter page. Returned as a pypdf page that we merge UNDER the booklet
     pages.
@@ -282,6 +284,16 @@ def marks_overlay(label, with_marks=True, side="front", fold_into_page=False,
     like everything on the back, so on an uncorrected printer they may sit
     1-2 mm off the front's crosses; on the centre spread that does not
     matter, because no front-side cross is visible to disagree with them.
+
+    front_crosses: draw the corner crosses on this FRONT (default True).
+    Interiors pass False for every sheet except the OUTERMOST one (Eric,
+    2026-12-25). Why: when the sheets of a sewn book are a little out of
+    line, a cut through the stack does not fall exactly on every sheet's
+    crosses, and slivers of them were left on the finished pages. Only two
+    surfaces are ever looked at for cutting: the outside of the outermost
+    sheet (just under the cover) and the centre spread. So the crosses are
+    printed there and nowhere else; the cut line and fold marks stay on
+    every sheet.
 
     THE THREE KINDS OF MARK, each with its own look so they cannot be mixed up
     (this replaces an earlier design whose cut ticks sat only at the far left
@@ -332,7 +344,7 @@ def marks_overlay(label, with_marks=True, side="front", fold_into_page=False,
 
     # The crosses are drawn on the front (with_marks) and, for the innermost
     # sheet, on the centre spread too (centre_crosses; see the docstring).
-    if TRIM_MARKS and (with_marks or centre_crosses):
+    if TRIM_MARKS and ((with_marks and front_crosses) or centre_crosses):
         # ---- TRIM CROSSES: a cross at every page corner.
         #
         # History. 2026-10-14: short ticks, then triangles and "T" marks at
@@ -498,7 +510,11 @@ def impose(src_path, out_path, label_prefix, offset_mm=PRINTER_OFFSET_MM, interi
                               # back of the innermost sheet = centre spread:
                               # crosses there too (interiors only).
                               centre_crosses=(interior and side_name == "back"
-                                              and k == len(sheets) - 1)),
+                                              and k == len(sheets) - 1),
+                              # interiors: crosses on the OUTERMOST front
+                              # only (plus the centre spread above); covers
+                              # keep them.
+                              front_crosses=(not interior or k == 0)),
                 Transformation().translate(sx, sy))
             for y in COPY_Y.values():
                 # Left page ends at the fold; right page starts at the fold.
